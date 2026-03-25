@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz</title>
+    <link rel="stylesheet" href="quizstyle.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:ital,wght@0,400..700;1,400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div id="logo">
+            Car Comparitor
+        </div>
+        <ul class="navbarlist">
+            <li>
+                <a class="selection" href="index.html">Compare</a>
+            </li>
+            <li>
+                <a class="selection" href="ai.html">AI</a>
+            </li>
+            <li>
+                <a class="selection active" href="quiz.html">Quiz</a>
+            </li>
+        </ul>
+    </nav>
+    <div id="container">
+        <div id="content">
+            <h1>Car Recommendation Quiz</h1>
+            <p>Take this quiz to discover the perfect car for you based on your answers!</p>
+            <button id="start">Start</button>
+        </div>
+        <div class="question" id="question1">
+            <h1>1. What do you primarily use your car for?</h1>
+            <div class="options-grid">
+                <button class="option">Daily Commute</button>
+                <button class="option">Off-Road</button>
+                <button class="option">Family Trips</button>
+                <button class="option">Sport</button>
+            </div>
+            <button class="next">Next</button>
+        </div>
+        <div class="question" id="question2">
+            <h1>2. What is your price range?</h1>
+            <div class="options-grid">
+                <button class="option">Under 20k</button>
+                <button class="option">20k - 30k</button>
+                <button class="option">30k - 50k</button>
+                <button class="option">Above 50k</button>
+            </div>
+            <button class="next">Next</button>
+        </div>
+        <div class="question" id="question3">
+            <h1>3. What is your fuel preference?</h1>
+            <div class="options-grid">
+                <button class="option">Gas</button>
+                <button class="option">Hybrid</button>
+                <button class="option">Electric</button>
+                <button class="option">No Preference</button>
+            </div>
+            <button class="next">Next</button>
+        </div>
+
+        <div class="question" id="question4">
+            <h1>4. Daily Mileage?</h1>
+            <div class="options-grid">
+                <button class="option">Under 20 miles</button>
+                <button class="option">20 - 50 miles</button>
+                <button class="option">50 - 100 miles</button>
+                <button class="option">100+ miles</button>
+            </div>
+            <button class="next">Next</button>
+        </div>
+        <div class="question" id="question5">
+            <h1>5. Number of passengers?</h1>
+            <div class="options-grid">
+                <button class="option">Myself</button>
+                <button class="option">2</button>
+                <button class="option">3-4</button>
+                <button class="option">5+</button>
+            </div>
+            <button class="finish">Finish</button>
+        </div>
+    </div>
+
+
+    <script src="quiz.js"></script>
+</body>
+
+</html>
