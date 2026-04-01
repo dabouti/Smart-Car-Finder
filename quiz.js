@@ -5,6 +5,7 @@ const question2 = document.getElementById("question2");
 const question3 = document.getElementById("question3");
 const question4 = document.getElementById("question4");
 const question5 = document.getElementById("question5");
+const recommendation = document.getElementById("recommendation");
 const q1option = question1.querySelectorAll(".option");
 const q2option = question2.querySelectorAll(".option");
 const q3option = question3.querySelectorAll(".option");
@@ -12,7 +13,7 @@ const q4option = question4.querySelectorAll(".option");
 const q5option = question5.querySelectorAll(".option");
 const next = document.querySelectorAll(".next");
 const finish = document.querySelector(".finish");
-
+let selectedPrice = "";
 const type = {
     sedan: 0,
     suv: 0,
@@ -89,11 +90,6 @@ function scoreCounter(scores) {
 }
 
 
-start.addEventListener("click", function (e) {
-    content.style.display = "none";
-    question1.style.display = "block";
-})
-
 q1option.forEach(function (option) {
     option.addEventListener("click", function (e) {
         q1option.forEach(function (o) {
@@ -135,23 +131,25 @@ q5option.forEach(function (option) {
     })
 })
 
-
+start.addEventListener("click", function (e) {
+    content.style.display = "none";
+    question1.style.display = "block";
+})
 next[0].addEventListener("click", function (e) {
     const selected = question1.querySelector(".option.selected")
     if (selected) {
         const selectedHtml = selected.textContent;
         scoreCounter(scoreMap["question1"][selectedHtml]);
         question1.style.display = "none";
-        question2.style.display = "block"
+        question2.style.display = "block";
     }
 })
 next[1].addEventListener("click", function (e) {
     const selected = question2.querySelector(".option.selected")
     if (selected) {
-        const selectedHtml = selected.textContent;
-        scoreCounter(scoreMap["question2"][selectedHtml]);
+        selectedPrice = selected.textContent;
         question2.style.display = "none";
-        question3.style.display = "block"
+        question3.style.display = "block";
     }
 })
 next[2].addEventListener("click", function (e) {
@@ -160,7 +158,7 @@ next[2].addEventListener("click", function (e) {
         const selectedHtml = selected.textContent;
         scoreCounter(scoreMap["question3"][selectedHtml]);
         question3.style.display = "none";
-        question4.style.display = "block"
+        question4.style.display = "block";
     }
 })
 next[3].addEventListener("click", function (e) {
@@ -169,7 +167,7 @@ next[3].addEventListener("click", function (e) {
         const selectedHtml = selected.textContent;
         scoreCounter(scoreMap["question4"][selectedHtml]);
         question4.style.display = "none";
-        question5.style.display = "block"
+        question5.style.display = "block";
     }
 })
 finish.addEventListener("click", function (e) {
@@ -178,7 +176,24 @@ finish.addEventListener("click", function (e) {
         const selectedHtml = selected.textContent;
         scoreCounter(scoreMap["question5"][selectedHtml]);
         question5.style.display = "none";
-        console.log(type);
-        console.log(fuel)
+        recommendation.style.display = "block"
+        let max = 0;
+        let winningType = "";
+        let winningFuel = "";
+        for (const k of Object.keys(type)){
+            if (type[k] > max){
+                max = type[k];
+                winningType = k;
+            }
+        }
+        max = 0;
+        for (const k of Object.keys(fuel)){
+            if (fuel[k] > max){
+                max = fuel[k];
+                winningFuel = k;
+            }
+        }
+        const car = recommendations[winningType][winningFuel][selectedPrice];
+        recommendation.innerHTML = `<h1>We recommend you:<h1><p>${car}</p>`;
     }
 })

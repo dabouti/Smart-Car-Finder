@@ -42,7 +42,12 @@ body {
 
 .question {
     text-align: center;
-    display:none;
+    display: none;
+}
+
+#recommendation{
+    display: none;
+    text-align: center;
 }
 
 #background-box {
@@ -83,8 +88,13 @@ body {
     background-color: green;
     border: none;
     padding: 6px 20px;
+    border-radius: 10px;
     margin: 30px 0 20px 0;
     letter-spacing: 1px;
+}
+
+.next:hover {
+    background-color: rgb(41, 197, 41);
 }
 
 .finish {
@@ -94,6 +104,7 @@ body {
     background-color: green;
     border: none;
     padding: 6px 20px;
+    border-radius: 10px;
     margin: 30px 0 20px 0;
     letter-spacing: 1px;
 }
